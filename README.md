@@ -28,10 +28,10 @@ Copy `.env.example` to `.env.local`. Run `npm run dev` and `npm run worker` from
 - Provide a Gmail OAuth refresh token granted only `gmail.readonly`. Set `INBOX_SOURCE=gmail` and configure Groq. The worker polls every five minutes and sends matching email subject and plain-text body to the configured Groq model. Use a dedicated test inbox for the demo.
 - For Telegram, configure a bot token and the numeric ID of the owner's private chat, then start the bot from that chat. Telegram sends approval buttons and flags. The web and Telegram paths share one approval state. `/stop` pauses processing.
 - To exercise Paystack, supply an `sk_test_` key, a test customer email and a reusable authorization from that same Paystack test account. Gmail notices can produce an approval only after strict sender and source-field checks. The executor accepts test keys only. A Paystack test charge does not renew the provider subscription.
-- Unknown gateway results are put in review with no automatic retry. If the worker stops mid-request, inspect the reference in the Paystack test dashboard before taking further action.
+- Unknown gateway results enter review. The worker checks the original sandbox reference and never resends the charge. A reference that Paystack cannot resolve stays in review.
 
 ## Current limits
 
-The local version uses SQLite on one host. Gmail uses polling. Pub/Sub, dedicated history cursors, browser OAuth onboarding, due-date scheduling, automated Paystack reconciliation, weekly digests and hosting are pending. Live integrations require test credentials and have not been verified end to end. Amount and date verification currently requires a naira amount and ISO date in the plain-text notice. See [AGENT.md](AGENT.md) and [SAFETY.md](SAFETY.md).
+The local version uses SQLite on one host. Gmail uses polling. Pub/Sub, dedicated history cursors, browser OAuth onboarding, due-date scheduling, weekly digests and hosting are pending. Live integrations require test credentials and have not been verified end to end. Amount and date verification currently requires a naira amount and ISO date in the plain-text notice. See [AGENT.md](AGENT.md) and [SAFETY.md](SAFETY.md).
 
 For an unattended local intake run, start the dashboard against a fresh database and run `npm run demo` against the same database. The script delivers the renewal and suspicious notices on a timer. Preparing or flagging notices requires no operator input. Approving a simulated payment remains a separate owner action.

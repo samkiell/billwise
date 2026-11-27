@@ -115,9 +115,26 @@ export class Store {
     });
   }
 
+  uncertainPayments() {
+    // Leave time for an active dispatch to finish before recovering an interrupted worker.
+    return this.db.prepare(`
+      SELECT intents.* FROM intents
+      WHERE channel = 'gmail' AND state IN ('processing','review')
+        AND id IN (SELECT subject FROM audit WHERE kind = 'processing' AND at < ?)
+      ORDER BY rowid
+    `).all(new Date(Date.now() - 60000).toISOString()) as unknown as Intent[];
+  }
+
+  reconcile(id: string, state: "paid" | "failed") {
+    this.transaction(() => {
+      const changed = this.db.prepare("UPDATE intents SET state = ? WHERE id = ? AND state IN ('processing','review')").run(state, id).changes;
+      if (changed) this.log(state, "paystack_test_verified", id);
+    });
+  }
+
   snapshot() {
     return {
-      paused: this.paused(), heartbeat: this.get("heartbeat"), source: process.env.INBOX_SOURCE ?? "fixtures",
+      paused: this.paused(), heartbeat: this.get("heartbeat"), lastPoll: this.get("last_poll_success"), source: process.env.INBOX_SOURCE ?? "fixtures",
       intents: this.db.prepare("SELECT id,bill,due,amount,CASE WHEN state='pending' AND expires <= ? THEN 'expired' ELSE state END AS state,reason,expires,channel FROM intents ORDER BY rowid DESC").all(Date.now()) as unknown as Intent[],
       events: this.db.prepare("SELECT * FROM audit ORDER BY id DESC LIMIT 100").all() as unknown as Event[],
     };

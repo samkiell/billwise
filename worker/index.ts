@@ -4,7 +4,7 @@ import { Bot, InlineKeyboard } from "grammy";
 import Groq from "groq-sdk";
 import { createHmac, timingSafeEqual } from "node:crypto";
 import { Store } from "../lib/store";
-import { execute } from "../lib/payments";
+import { execute, verifyPayment } from "../lib/payments";
 import type { Mail } from "../lib/policy";
 
 const store = new Store();
@@ -118,11 +118,12 @@ async function scanGmail() {
     }
     page = result.nextPageToken;
   } while (page);
-  store.set("last_poll", new Date().toISOString());
+  store.set("last_poll_success", new Date().toISOString());
 }
 
 let ticking = false;
 let scanning = false;
+let lastVerification = 0;
 async function tick() {
   if (ticking) return;
   ticking = true;
@@ -130,11 +131,15 @@ async function tick() {
     store.set("heartbeat", new Date().toISOString());
     if (store.paused()) return;
     for (const intent of store.snapshot().intents.filter(row => row.state === "approved")) await execute(store, intent.id);
+    if (gmailMode && Date.now() - lastVerification >= 60000) {
+      lastVerification = Date.now();
+      for (const intent of store.uncertainPayments().slice(0, 10)) await verifyPayment(store, intent);
+    }
     if (gmailMode && !scanning && Date.now() - Date.parse(store.get("last_poll") ?? "1970-01-01") > 300000) {
       scanning = true;
+      store.set("last_poll", new Date().toISOString());
       void scanGmail().catch(() => {
         store.log("integration_error", "gmail_scan_failed");
-        store.set("last_poll", new Date().toISOString());
       }).finally(() => { scanning = false; });
     }
   } finally {

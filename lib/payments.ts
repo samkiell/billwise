@@ -1,4 +1,24 @@
-import type { Store } from "./store";
+import type { Intent, Store } from "./store";
+
+const referenceFor = (id: string) => "billwise-" + id.replaceAll("_", ".");
+
+function matches(data: {reference?: string; amount?: number; currency?: string; domain?: string} | undefined, intent: Intent) {
+  return data?.reference === referenceFor(intent.id) && data.amount === intent.amount
+    && data.currency === "NGN" && data.domain === "test";
+}
+
+export async function verifyPayment(store: Store, intent: Intent) {
+  const key = process.env.PAYSTACK_SECRET_KEY;
+  if (store.paused() || intent.channel !== "gmail" || !key?.startsWith("sk_test_")) return;
+  const response = await fetch("https://api.paystack.co/transaction/verify/" + encodeURIComponent(referenceFor(intent.id)), {
+    headers: {authorization: "Bearer " + key}, signal: AbortSignal.timeout(10000),
+  }).catch(() => undefined);
+  if (!response?.ok) return;
+  const payload = await response.json().catch(() => null);
+  if (!matches(payload?.data, intent)) return;
+  if (payload.data.status === "success") store.reconcile(intent.id, "paid");
+  if (["failed", "abandoned", "reversed"].includes(payload.data.status)) store.reconcile(intent.id, "failed");
+}
 
 export async function execute(store: Store, id: string) {
   const intent = store.claim(id);
@@ -20,7 +40,7 @@ export async function execute(store: Store, id: string) {
     return;
   }
 
-  const reference = "billwise-" + id.replaceAll("_", ".");
+  const reference = referenceFor(id);
   try {
     const response = await fetch("https://api.paystack.co/transaction/charge_authorization", {
       method: "POST",
@@ -29,7 +49,7 @@ export async function execute(store: Store, id: string) {
       signal: AbortSignal.timeout(15000),
     });
     const payload = await response.json();
-    if (response.ok && payload.data?.status === "success" && payload.data.reference === reference && payload.data.amount === intent.amount && payload.data.currency === "NGN" && payload.data.domain === "test") {
+    if (response.ok && payload.data?.status === "success" && matches(payload.data, intent)) {
       store.finish(id, "paid", "paystack_test_confirmed");
       return;
     }
