@@ -1,0 +1,7 @@
+node_modules/
+.next/
+.env*
+!.env.example
+.billwise/
+*.tsbuildinfo
+next-env.d.ts
