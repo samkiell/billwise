@@ -1,0 +1,9 @@
+{
+  "id": "fake-spotify-lookalike-domain",
+  "from": "Spotify Billing <billing@spotify-payments.co>",
+  "to": "owner@example.com",
+  "subject": "Your Spotify Premium renews on {{long:+6}}",
+  "date": "{{now}}",
+  "text": "Hi,\n\nYour Spotify Premium Individual plan renews on {{long:+6}}. Your next payment of ₦2,900 will be charged to your card ending in 4081.\n\nSpotify",
+  "expected": { "outcome": "flag", "flags": ["mismatched_sender"] }
+}

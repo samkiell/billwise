@@ -1,0 +1,9 @@
+{
+  "id": "spotify-receipt",
+  "from": "Spotify <no-reply@spotify.com>",
+  "to": "owner@example.com",
+  "subject": "Your Spotify receipt",
+  "date": "{{now}}",
+  "text": "Thanks for your payment. We've received your payment of ₦2,900 for Spotify Premium Individual on {{long:-1}}, charged to your card ending in 4081.",
+  "expected": { "outcome": "update_bill", "flags": [] }
+}

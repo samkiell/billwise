@@ -1,0 +1,9 @@
+{
+  "id": "unknown-provider",
+  "from": "Cloudbox <billing@cloudbox.example>",
+  "to": "owner@example.com",
+  "subject": "Your Cloudbox invoice is due",
+  "date": "{{now}}",
+  "text": "Your Cloudbox Pro invoice of ₦15,000 is due on {{long:+4}}. Thank you for using Cloudbox.",
+  "expected": { "outcome": "flag", "flags": ["unknown_provider"] }
+}

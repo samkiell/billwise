@@ -1,0 +1,9 @@
+{
+  "id": "newsletter-not-billing",
+  "from": "Campus News <news@uni.example>",
+  "to": "owner@example.com",
+  "subject": "This week on campus",
+  "date": "{{now}}",
+  "text": "Exams start next Monday. The library opens late on Friday.",
+  "expected": { "outcome": "ignore", "flags": [] }
+}

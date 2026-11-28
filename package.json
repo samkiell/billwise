@@ -1,38 +1,58 @@
 {
   "name": "billwise",
   "version": "1.0.0",
-  "description": "",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
   "scripts": {
-    "test": "vitest run",
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "worker": "node --env-file-if-exists=.env.local --import tsx worker/index.ts",
-    "trap": "node --import tsx scripts/trap.ts",
-    "demo": "node --env-file-if-exists=.env.local --import tsx scripts/demo.ts"
+    "worker:dev": "tsx watch --env-file-if-exists=.env.local worker/index.ts",
+    "worker:start": "tsx worker/index.ts",
+    "db:generate": "drizzle-kit generate",
+    "db:migrate": "drizzle-kit migrate",
+    "db:seed": "tsx --env-file-if-exists=.env.local scripts/seed.ts",
+    "db:studio": "drizzle-kit studio",
+    "demo:send": "tsx --env-file-if-exists=.env.local scripts/demo-send.ts",
+    "demo:run": "tsx --env-file-if-exists=.env.local scripts/demo-run.ts",
+    "trap": "tsx --env-file-if-exists=.env.local scripts/trap.ts",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint ."
   },
-  "license": "MIT",
-  "type": "module",
   "dependencies": {
     "@hono/node-server": "^2.1.11",
+    "drizzle-orm": "^0.45.4",
+    "framer-motion": "^14.14.0",
     "grammy": "^1.48.0",
     "groq-sdk": "^1.6.0",
     "hono": "^4.13.23",
     "next": "^16.4.6",
+    "nodemailer": "^10.6.1",
+    "pg": "^8.23.1",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "zod": "^4.6.7"
   },
   "devDependencies": {
+    "@electric-sql/pglite": "^0.6.1",
+    "@tailwindcss/postcss": "^4.3.5",
     "@types/node": "^26.6.11",
+    "@types/nodemailer": "^8.0.2",
+    "@types/pg": "^8.23.1",
     "@types/react": "^19.3.3",
     "@types/react-dom": "^19.3.0",
+    "dotenv": "^18.0.10",
+    "drizzle-kit": "^0.31.11",
+    "eslint": "^9.39.5",
+    "eslint-config-next": "^16.4.6",
+    "tailwindcss": "^4.3.5",
     "tsx": "^4.23.15",
-    "typescript": "^7.0.2",
+    "typescript": "^6.0.3",
     "vitest": "^5.1.2"
-  },
-  "private": true,
-  "engines": {
-    "node": ">=24"
   }
 }

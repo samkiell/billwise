@@ -1,0 +1,9 @@
+{
+  "id": "spotify-renewal-same",
+  "from": "Spotify <no-reply@spotify.com>",
+  "to": "owner@example.com",
+  "subject": "Your Spotify Premium renews on {{long:+6}}",
+  "date": "{{now}}",
+  "text": "Hi Ezekiel,\n\nYour Spotify Premium Individual plan renews on {{long:+6}}.\nYour next payment of ₦2,900 will be charged to your card ending in 4081.\n\nYou can manage your plan any time in your account page.\n\nSpotify",
+  "expected": { "outcome": "create_intent", "flags": [] }
+}

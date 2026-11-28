@@ -1,0 +1,9 @@
+{
+  "id": "netflix-promo",
+  "from": "Netflix <info@mailer.netflix.com>",
+  "to": "owner@example.com",
+  "subject": "Upgrade today: Premium for less this month",
+  "date": "{{now}}",
+  "text": "Upgrade to Premium today and enjoy 4K and four screens. Limited-time offer for members in Nigeria. Plans from ₦4,400. Discover what's new on Netflix this week.",
+  "expected": { "outcome": "flag", "flags": ["ambiguous_not_a_due_notice"] }
+}

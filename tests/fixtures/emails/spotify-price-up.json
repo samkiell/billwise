@@ -1,0 +1,9 @@
+{
+  "id": "spotify-price-up",
+  "from": "Spotify <no-reply@spotify.com>",
+  "to": "owner@example.com",
+  "subject": "An update to your Spotify Premium plan",
+  "date": "{{now}}",
+  "text": "Hi Ezekiel,\n\nWe're updating the price of Premium Individual in Nigeria from ₦2,900 to ₦3,500 a month.\nYour next payment of ₦3,500 will be charged on {{long:+6}} to your card ending in 4081.\n\nSpotify",
+  "expected": { "outcome": "create_intent", "flags": ["amount_changed"] }
+}

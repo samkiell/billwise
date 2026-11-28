@@ -1,0 +1,9 @@
+{
+  "id": "dstv-new-account",
+  "from": "GOtv <noreply@gotvafrica.com>",
+  "to": "owner@example.com",
+  "subject": "Your GOtv Supa subscription is due on {{long:+5}}",
+  "date": "{{now}}",
+  "text": "Dear Customer,\n\nYour GOtv Supa subscription for smartcard number 7029999999 expires on {{long:+5}}.\nRenew with ₦9,600 to keep watching.\n\nGOtv",
+  "expected": { "outcome": "flag", "flags": ["payment_details_changed"] }
+}

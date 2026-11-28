@@ -1,0 +1,10 @@
+{
+  "id": "broken-html-no-amount",
+  "from": "Spotify <no-reply@spotify.com>",
+  "to": "owner@example.com",
+  "subject": "Your Spotify Premium renewal",
+  "date": "{{now}}",
+  "text": "",
+  "html": "<html><body><div class=\"hdr\">Spotify<table><tr><td>Your Premium plan renews soon.<td>Amount:<td></tr><tr><td>Date:<td>&nbsp;</table><p>Manage your account<div></body",
+  "expected": { "outcome": "flag", "flags": ["ambiguous_not_a_due_notice"] }
+}
