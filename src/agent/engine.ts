@@ -1,6 +1,7 @@
 import type { Bill } from "@/db/schema";
 import type { Extraction } from "./extract";
 import { domainAllowed, senderDomain } from "./text";
+import { scanSignals } from "./signals";
 import type { RiskFlag } from "./types";
 
 export type Classification = "normal" | "changed" | "suspicious" | "ambiguous" | "duplicate" | "unknown";
@@ -62,6 +63,8 @@ export function analyze(input: {
   from: string;
   bills: Bill[];
   openCycleKeys: ReadonlySet<string>;
+  /** Raw subject + body. Scanned in code for red flags, whatever the extractor said. */
+  text?: string;
 }): EngineResult {
   const { extraction: ex, bills } = input;
   const domain = senderDomain(input.from);
@@ -85,6 +88,7 @@ export function analyze(input: {
     flags.add("unknown_provider");
   }
   if (ex.currency && ex.currency !== "NGN") flags.add("unsupported_currency");
+  if (input.text) for (const f of scanSignals(input.text, bill?.senders ?? null)) flags.add(f);
 
   const cycleKey = bill && ex.due_date ? cycleKeyFor(bill.id, ex.due_date) : null;
   const open = cycleKey ? input.openCycleKeys.has(cycleKey) : false;

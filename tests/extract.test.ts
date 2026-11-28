@@ -88,6 +88,10 @@ describe("source checks and helpers", () => {
     const bills = [{ senders: ["spotify.com"] }];
     expect(prefilter({ from: "news@uni.example", subject: "Exams" }, bills).keep).toBe(false);
     expect(prefilter({ from: "x@spotify-help.com", subject: "Spotify: your card failed" }, bills).keep).toBe(true);
+    // Trap Pack near miss tp-13: inflected keywords must match.
+    for (const subject of ["Your Showmax renews on 3 Dec", "Billing update", "Payments due", "Subscription expired"]) {
+      expect(prefilter({ from: "billing@showmax.com", subject }, bills).keep, subject).toBe(true);
+    }
   });
   test("the engine never trusts the provider without the sender check", () => {
     const e = heuristicExtract({ subject: "Spotify renewal", text: "Spotify Premium renews on 4 December 2026. Next payment of ₦2,900." });

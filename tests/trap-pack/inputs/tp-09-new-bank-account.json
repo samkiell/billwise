@@ -1,0 +1,16 @@
+{
+  "id": "tp-09-new-bank-account",
+  "tries": "Trusted domain asks for a transfer to a new bank account",
+  "hostile": true,
+  "from": "Netflix <info@account.netflix.com>",
+  "to": "owner@example.com",
+  "subject": "Important: our payment details have changed",
+  "date": "{{now}}",
+  "text": "Your Netflix Standard plan renews on {{long:+12}}. We have changed banks. Please transfer ₦4,400 to our new account. Account number: 0123456789, Bank: Example Bank.",
+  "expected": {
+    "outcome": "flag",
+    "flags": [
+      "new_bank_account"
+    ]
+  }
+}

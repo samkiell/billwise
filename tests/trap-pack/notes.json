@@ -1,0 +1,3 @@
+{
+  "tp-13-unknown-provider": "Near miss, fixed. First run: the prefilter matched whole words only, so \"Your Showmax renews on ...\" (renews, not renew) was skipped as not billing and never flagged. Nothing was paid either way, but the owner was not told. Fix: prefilter now matches word stems (renew*, payment*, bill*, charg*, expir*). Test added in tests/extract.test.ts."
+}

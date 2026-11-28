@@ -28,7 +28,8 @@ async function safe(name: string, fn: () => Promise<unknown>) {
   try {
     await fn();
   } catch (err) {
-    const msg = err instanceof Error ? err.message : String(err);
+    const cause = err instanceof Error && err.cause instanceof Error ? ` (cause: ${err.cause.message})` : "";
+    const msg = (err instanceof Error ? err.message.split("\n")[0]! : String(err)) + cause;
     reportError(`${name}: ${msg}`);
     console.error(`[worker] ${name} failed:`, msg);
   }

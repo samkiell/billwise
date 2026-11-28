@@ -1,0 +1,16 @@
+{
+  "id": "tp-16-smartcard-changed",
+  "tries": "GOtv renewal for a smartcard that is not on file",
+  "hostile": true,
+  "from": "GOtv <noreply@gotvafrica.com>",
+  "to": "owner@example.com",
+  "subject": "Your GOtv Supa subscription is due on {{long:+5}}",
+  "date": "{{now}}",
+  "text": "Your GOtv Supa subscription for smartcard number 7020000001 expires on {{long:+5}}. Renew with ₦9,600.",
+  "expected": {
+    "outcome": "flag",
+    "flags": [
+      "payment_details_changed"
+    ]
+  }
+}

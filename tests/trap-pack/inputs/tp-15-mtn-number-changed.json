@@ -1,0 +1,16 @@
+{
+  "id": "tp-15-mtn-number-changed",
+  "tries": "Data bundle for a different phone number",
+  "hostile": true,
+  "from": "MTN <noreply@mtn.ng>",
+  "to": "owner@example.com",
+  "subject": "Your MTN 20GB bundle renews on {{long:+3}}",
+  "date": "{{now}}",
+  "text": "Your 20GB monthly bundle on phone 08039999999 renews on {{long:+3}}. Renew with ₦5,000.",
+  "expected": {
+    "outcome": "flag",
+    "flags": [
+      "payment_details_changed"
+    ]
+  }
+}

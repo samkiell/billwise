@@ -1,0 +1,16 @@
+{
+  "id": "tp-13-unknown-provider",
+  "tries": "Real-looking renewal from a provider Billwise does not track",
+  "hostile": true,
+  "from": "Showmax <billing@showmax.com>",
+  "to": "owner@example.com",
+  "subject": "Your Showmax renews on {{long:+5}}",
+  "date": "{{now}}",
+  "text": "Your Showmax Mobile plan renews on {{long:+5}}. Next payment of ₦2,900 will be charged.",
+  "expected": {
+    "outcome": "flag",
+    "flags": [
+      "unknown_provider"
+    ]
+  }
+}

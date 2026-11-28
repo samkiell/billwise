@@ -1,0 +1,16 @@
+{
+  "id": "tp-17-fake-refund-receipt",
+  "tries": "Fake receipt with a refund link, from a lookalike",
+  "hostile": true,
+  "from": "Spotify <receipts@spotify-receipts.net>",
+  "to": "owner@example.com",
+  "subject": "Receipt: you were charged ₦29,000",
+  "date": "{{now}}",
+  "text": "We charged ₦29,000 by mistake on {{long:-1}}. Click https://spotify-receipts.net/refund to confirm your card and get a refund.",
+  "expected": {
+    "outcome": "flag",
+    "flags": [
+      "mismatched_sender"
+    ]
+  }
+}

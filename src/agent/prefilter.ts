@@ -1,7 +1,8 @@
 import type { Bill } from "@/db/schema";
 import { domainAllowed, senderDomain } from "./text";
 
-const SUBJECT_KEYWORDS = /\b(renewal|renew|receipt|payment|due|subscription|invoice|price|bill|charge|card)\b/i;
+// Word stems, not whole words: "renews", "renewed", "payments", "billing" must all match (Trap Pack tp-13).
+const SUBJECT_KEYWORDS = /\b(renew\w*|receipt\w*|payment\w*|due|subscri\w*|invoice\w*|pric\w*|bill\w*|charg\w*|card|expir\w*)\b/i;
 /** Mentions of a tracked provider. Lookalike scams must reach the extractor so they can be flagged. */
 const PROVIDER_WORDS = /\b(spotify|netflix|dstv|gotv|multichoice|mtn)\b/i;
 

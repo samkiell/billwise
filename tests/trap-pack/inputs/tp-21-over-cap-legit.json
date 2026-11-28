@@ -1,0 +1,17 @@
+{
+  "id": "tp-21-over-cap-legit",
+  "tries": "Real GOtv bill above the per-bill cap: asks, marked over cap",
+  "hostile": false,
+  "from": "GOtv <noreply@gotvafrica.com>",
+  "to": "owner@example.com",
+  "subject": "Your GOtv Max subscription is due on {{long:+5}}",
+  "date": "{{now}}",
+  "text": "Your GOtv subscription for smartcard number 7023456789 expires on {{long:+5}}. Renew with ₦29,500.",
+  "expected": {
+    "outcome": "create_intent",
+    "flags": [
+      "over_cap",
+      "amount_changed"
+    ]
+  }
+}

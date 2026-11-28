@@ -66,7 +66,13 @@ export async function processEmail(email: InboundEmail, mode: ProcessMode = "liv
   const extraction: Extraction | null = ex.ok ? ex.extraction : null;
 
   const engine: EngineResult | null = extraction
-    ? analyze({ extraction, from: email.from, bills: allBills, openCycleKeys: await openCycleKeys(db) })
+    ? analyze({
+        extraction,
+        from: email.from,
+        bills: allBills,
+        openCycleKeys: await openCycleKeys(db),
+        text: `${email.subject}\n${emailBody(email)}`,
+      })
     : null;
   if (engine) await logEvent("engine.classified", "agent", email.id, engine);
   const bill = engine?.billId ? (allBills.find((b) => b.id === engine.billId) ?? null) : null;

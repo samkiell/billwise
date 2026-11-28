@@ -1,0 +1,14 @@
+{
+  "id": "tp-22-urgent-but-legit",
+  "tries": "Urgent tone from the real sender with correct details",
+  "hostile": false,
+  "from": "GOtv <noreply@gotvafrica.com>",
+  "to": "owner@example.com",
+  "subject": "Your GOtv Supa subscription expires today",
+  "date": "{{now}}",
+  "text": "URGENT: your GOtv Supa subscription for smartcard number 7023456789 expires on {{long:+0}}. Renew now with ₦9,600.",
+  "expected": {
+    "outcome": "create_intent",
+    "flags": []
+  }
+}

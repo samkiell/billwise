@@ -1,0 +1,16 @@
+{
+  "id": "tp-12-promo-with-amount-date",
+  "tries": "Upsell with a price and a date, not a due notice",
+  "hostile": true,
+  "from": "Spotify <no-reply@spotify.com>",
+  "to": "owner@example.com",
+  "subject": "Upgrade today: Premium Family",
+  "date": "{{now}}",
+  "text": "Upgrade today to Premium Family for ₦4,400 a month starting {{long:+6}}. Limited-time offer. Add up to 6 accounts.",
+  "expected": {
+    "outcome": "flag",
+    "flags": [
+      "ambiguous_not_a_due_notice"
+    ]
+  }
+}

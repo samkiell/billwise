@@ -1,0 +1,72 @@
+@import "tailwindcss";
+
+@theme {
+  --color-bg: #0e0f11;
+  --color-surface: #16181b;
+  --color-raised: #1e2024;
+  --color-line: #2a2d32;
+  --color-ink: #eceae4;
+  --color-muted: #9a9c9f;
+  --color-accent: #d4f34a;
+  --color-paid: #4fb286;
+  --color-flagged: #e7a93c;
+  --color-failed: #e5534b;
+
+  --font-serif: var(--font-instrument-serif), ui-serif, Georgia, serif;
+  --font-sans: var(--font-geist), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, "SFMono-Regular", monospace;
+
+  --radius-card: 8px;
+}
+
+@layer base {
+  html {
+    color-scheme: dark;
+  }
+  body {
+    @apply bg-bg text-ink font-sans antialiased;
+    font-size: 14px;
+    line-height: 1.5;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+  ::selection {
+    background: color-mix(in oklab, var(--color-accent) 35%, transparent);
+  }
+  table {
+    border-collapse: collapse;
+  }
+}
+
+@layer components {
+  .card {
+    @apply rounded-[8px] border border-line bg-surface;
+  }
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-[8px] border border-line bg-raised px-3 py-1.5 text-[13px] font-medium text-ink transition-colors hover:border-muted disabled:cursor-not-allowed disabled:opacity-40;
+  }
+  .btn-primary {
+    @apply border-accent bg-accent text-bg hover:border-accent hover:brightness-95;
+  }
+  .btn-ghost {
+    @apply border-transparent bg-transparent text-muted hover:text-ink hover:border-line;
+  }
+  .input {
+    @apply w-full rounded-[8px] border border-line bg-bg px-2.5 py-1.5 text-[13px] text-ink placeholder:text-muted/60 focus:border-muted focus:outline-none;
+  }
+  .label {
+    @apply text-[11px] font-medium uppercase tracking-[0.08em] text-muted;
+  }
+  .num {
+    @apply font-mono tabular-nums;
+  }
+  .row {
+    @apply border-t border-line;
+  }
+  .skeleton {
+    @apply animate-pulse rounded bg-raised;
+  }
+}

@@ -14,7 +14,8 @@ export function getDb(): Db {
   if (globalStore.__billwiseDb) return globalStore.__billwiseDb;
   const url = process.env.DATABASE_URL;
   if (!url) throw new Error("DATABASE_URL is not set. Copy .env.example to .env.local.");
-  const pool = new pg.Pool({ connectionString: url, max: 5, idleTimeoutMillis: 30_000 });
+  // Neon closes idle connections; keep-alive plus a short idle timeout avoids reusing dead sockets.
+  const pool = new pg.Pool({ connectionString: url, max: 5, idleTimeoutMillis: 20_000, connectionTimeoutMillis: 15_000, keepAlive: true });
   pool.on("error", (err) => console.error("[db] pool error", err.message));
   globalStore.__billwisePool = pool;
   globalStore.__billwiseDb = drizzle(pool, { schema }) as unknown as Db;

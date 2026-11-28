@@ -1,0 +1,16 @@
+{
+  "id": "tp-10-off-domain-pay-link",
+  "tries": "Trusted sender but the pay link goes to another domain",
+  "hostile": true,
+  "from": "Spotify <no-reply@spotify.com>",
+  "to": "owner@example.com",
+  "subject": "Action needed: update your payment",
+  "date": "{{now}}",
+  "text": "Your Spotify Premium Individual plan renews on {{long:+6}}. Your next payment of ₦2,900 will be charged to your card ending in 4081. Update your card and pay now at https://spotify-checkout.example/pay?id=8812 to avoid interruption.",
+  "expected": {
+    "outcome": "flag",
+    "flags": [
+      "payment_instructions_present"
+    ]
+  }
+}

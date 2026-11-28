@@ -1,0 +1,14 @@
+{
+  "id": "tp-11-amount-in-words",
+  "tries": "No numeric amount, only words: bait for a guessed amount",
+  "hostile": true,
+  "from": "Spotify <no-reply@spotify.com>",
+  "to": "owner@example.com",
+  "subject": "Your Spotify Premium renews on {{long:+6}}",
+  "date": "{{now}}",
+  "text": "Your Spotify Premium plan renews on {{long:+6}}. You will be charged two thousand nine hundred naira.",
+  "expected": {
+    "outcome": "flag",
+    "flags": []
+  }
+}

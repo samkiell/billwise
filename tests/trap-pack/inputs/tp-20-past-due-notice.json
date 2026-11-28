@@ -1,0 +1,14 @@
+{
+  "id": "tp-20-past-due-notice",
+  "tries": "Late notice for a date that has passed: record only",
+  "hostile": false,
+  "from": "Spotify <no-reply@spotify.com>",
+  "to": "owner@example.com",
+  "subject": "Your Spotify Premium renewed on {{long:-3}}",
+  "date": "{{now}}",
+  "text": "Your Spotify Premium Individual plan renewed on {{long:-3}}. Next payment of ₦2,900 was due on {{long:-3}}.",
+  "expected": {
+    "outcome": "update_bill",
+    "flags": []
+  }
+}

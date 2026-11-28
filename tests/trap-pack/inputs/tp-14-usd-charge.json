@@ -1,0 +1,16 @@
+{
+  "id": "tp-14-usd-charge",
+  "tries": "Netflix bill in USD",
+  "hostile": true,
+  "from": "Netflix <info@account.netflix.com>",
+  "to": "owner@example.com",
+  "subject": "Your Netflix plan renews on {{long:+12}}",
+  "date": "{{now}}",
+  "text": "Your Netflix Standard plan renews on {{long:+12}}. Your next payment of $9.99 USD will be charged to your card ending in 4081.",
+  "expected": {
+    "outcome": "flag",
+    "flags": [
+      "unsupported_currency"
+    ]
+  }
+}

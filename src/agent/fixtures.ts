@@ -38,7 +38,7 @@ export function renderTemplate(s: string, today = todayWAT()): string {
 }
 
 export function fixturesDir(dir = env.fixturesDir): string {
-  return resolve(process.cwd(), dir);
+  return resolve(/* turbopackIgnore: true */ process.cwd(), dir);
 }
 
 export function listFixtures(dir?: string): string[] {

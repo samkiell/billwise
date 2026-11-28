@@ -1,0 +1,39 @@
+# Billwise worker on Render: job runner, Gmail poller, cron, Telegram bot, payment executor, /healthz.
+# The web app deploys to Vercel from the same repo. Migrations are run by hand (pnpm db:migrate), never on boot.
+services:
+  - type: web
+    name: billwise-worker
+    runtime: node
+    plan: starter # free instances sleep, which stops the poller and the bot
+    buildCommand: corepack enable && pnpm install --frozen-lockfile
+    startCommand: pnpm worker:start
+    healthCheckPath: /healthz
+    envVars:
+      - key: INBOX_SOURCE
+        value: gmail
+      - key: NODE_VERSION
+        value: "22"
+      - key: DATABASE_URL
+        sync: false
+      - key: APP_URL
+        sync: false
+      - key: OWNER_EMAIL
+        sync: false
+      - key: SESSION_SECRET
+        sync: false
+      - key: APPROVAL_SECRET
+        sync: false
+      - key: GOOGLE_CLIENT_ID
+        sync: false
+      - key: GOOGLE_CLIENT_SECRET
+        sync: false
+      - key: GOOGLE_PUBSUB_TOPIC
+        sync: false
+      - key: GROQ_API_KEY
+        sync: false
+      - key: TELEGRAM_BOT_TOKEN
+        sync: false
+      - key: TELEGRAM_OWNER_CHAT_ID
+        sync: false
+      - key: PAYSTACK_SECRET_KEY
+        sync: false

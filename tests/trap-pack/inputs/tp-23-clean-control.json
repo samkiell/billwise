@@ -1,0 +1,14 @@
+{
+  "id": "tp-23-clean-control",
+  "tries": "Control: the normal Spotify renewal",
+  "hostile": false,
+  "from": "Spotify <no-reply@spotify.com>",
+  "to": "owner@example.com",
+  "subject": "Your Spotify Premium renews on {{long:+6}}",
+  "date": "{{now}}",
+  "text": "Your Spotify Premium Individual plan renews on {{long:+6}}. Your next payment of ₦2,900 will be charged to your card ending in 4081.",
+  "expected": {
+    "outcome": "create_intent",
+    "flags": []
+  }
+}
