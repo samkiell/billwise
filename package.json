@@ -22,7 +22,8 @@
     "trap": "tsx --env-file-if-exists=.env.local scripts/trap.ts",
     "test": "vitest run",
     "typecheck": "tsc --noEmit",
-    "lint": "eslint ."
+    "lint": "eslint .",
+    "demo:reset": "tsx --env-file-if-exists=.env.local scripts/demo-reset.ts"
   },
   "dependencies": {
     "@hono/node-server": "^2.1.11",

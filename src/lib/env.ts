@@ -16,7 +16,7 @@ export const env = {
     return process.env.GROQ_API_KEY || "";
   },
   get groqModel() {
-    return process.env.GROQ_MODEL || "llama-3.3-70b-versatile";
+    return process.env.GROQ_MODEL || "openai/gpt-oss-120b";
   },
   get telegramToken() {
     return process.env.TELEGRAM_BOT_TOKEN || "";

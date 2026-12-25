@@ -13,7 +13,8 @@ import { queueFixture } from "@/web/demo";
 export async function sendCase(name: string): Promise<string> {
   if (env.inboxSource === "fixtures") {
     const r = await queueFixture(name);
-    return `queued ${name} as ${r.messageId}`;
+    if (!r.queued) return `${name} was already queued as ${r.messageId} (duplicate), not queued again`;
+    return `queued ${name} as ${r.messageId} (job ${r.jobId})${r.paused ? " — agent is paused, resume it or the worker will not pick this up" : ""}`;
   }
   const fx = loadFixture(name);
   const email = fixtureToEmail(fx);

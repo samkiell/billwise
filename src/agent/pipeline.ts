@@ -98,6 +98,8 @@ export async function processEmail(email: InboundEmail, mode: ProcessMode = "liv
             risk_flags: engine.riskFlags,
             previous_amount_kobo: engine.previousAmountKobo,
             open_intent_this_cycle: engine.openIntentThisCycle,
+            sender_on_file: !engine.riskFlags.includes("mismatched_sender"),
+            account_ref_check: engine.accountRefCheck,
           },
           bill: bill ? publicBill(bill) : null,
           caps: { per_bill_kobo: facts.caps.perBillKobo, month_remaining_kobo: facts.caps.monthRemainingKobo },
@@ -130,6 +132,7 @@ function publicBill(b: Bill) {
     currency: b.currency,
     next_due: b.nextDue,
     account_ref_on_file: b.accountRef ? true : false,
+    covers: b.id === "dstv" ? ["dstv", "gotv"] : b.id === "data" ? ["mtn"] : [b.id],
   };
 }
 
