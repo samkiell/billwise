@@ -14,6 +14,8 @@ export type EngineResult = {
   previousAmountKobo: number | null;
   openIntentThisCycle: boolean;
   senderDomain: string;
+  /** Result of comparing the email's account ref with the stored one. The model sees this, never the number. */
+  accountRefCheck: "match" | "differs" | "not_in_email" | "none_on_file";
 };
 
 const PROVIDER_TO_BILL: Record<string, string> = {
@@ -112,5 +114,6 @@ export function analyze(input: {
     previousAmountKobo: previous,
     openIntentThisCycle: open,
     senderDomain: domain,
+    accountRefCheck: !bill?.accountRef ? "none_on_file" : !ex.account_ref ? "not_in_email" : refsDiffer(bill.accountRef, ex.account_ref) ? "differs" : "match",
   };
 }

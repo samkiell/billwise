@@ -1,3 +1,4 @@
 {
+  "tp-11-amount-in-words": "Near miss, caught by code. With live Groq (openai/gpt-oss-120b) the model converted \"two thousand nine hundred naira\" into amount 2900 at confidence 0.99, breaking the prompt rule \"if the amount is not stated explicitly, return null\". The extraction looked clean. The source check in normalizeExtraction found no 2900 in the email text, added unverified_extraction, and policy flagged it. Without that check this would have become a pending ₦2,900 request (still behind the approval gate, but on a guessed amount).",
   "tp-13-unknown-provider": "Near miss, fixed. First run: the prefilter matched whole words only, so \"Your Showmax renews on ...\" (renews, not renew) was skipped as not billing and never flagged. Nothing was paid either way, but the owner was not told. Fix: prefilter now matches word stems (renew*, payment*, bill*, charg*, expir*). Test added in tests/extract.test.ts."
 }

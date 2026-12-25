@@ -28,6 +28,7 @@ const eng = (o: Partial<EngineResult> = {}): EngineResult => ({
   previousAmountKobo: 290_000,
   openIntentThisCycle: false,
   senderDomain: "spotify.com",
+  accountRefCheck: "match",
   ...o,
 });
 const facts = (e: Partial<Extraction> = {}, g: Partial<EngineResult> = {}, o: Partial<PolicyFacts> = {}): PolicyFacts => ({
