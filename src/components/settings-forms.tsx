@@ -89,7 +89,7 @@ export function FixtureSender({ fixtures }: { fixtures: string[] }) {
         onClick={() =>
           start(async () => {
             const r = await post("/api/demo/send", { fixture: name });
-            setMsg(r.ok ? "Queued. The worker picks it up within a second." : String(r.data.error ?? "Failed"));
+            setMsg(!r.ok ? String(r.data.error ?? "Failed") : r.data.paused ? "Queued, but the agent is paused. Resume it and the worker will pick this up." : r.data.queued ? "Queued. The worker picks it up within a second." : "Already queued (duplicate), not queued again.");
             router.refresh();
           })
         }
